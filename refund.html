@@ -1,106 +1,246 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Refund & Cancellation Policy - Parchi Entry">
-<title>Refund & Cancellation Policy | Parchi Entry</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Refund and Cancellation Policy - Parchi Entry. Clear refund timelines, eligibility conditions and step-by-step procedure.">
+<title>Refund &amp; Cancellation Policy | Parchi Entry</title>
 <style>
-:root{--primary:#0b7285;--dark:#12343b;--light:#f4f8fa;--border:#d9e2e6}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--light);color:#263238;line-height:1.65}
+:root{--primary:#0b7285;--dark:#12343b;--light:#f4f8fa;--border:#d9e2e6;--accent:#087f8c;--green:#16a34a;--red:#dc2626;--orange:#ea580c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,Helvetica,sans-serif;background:var(--light);color:#263238;line-height:1.72}
 header{background:var(--dark);color:#fff;padding:28px 20px}
 header .wrap,main,.footer-wrap{max-width:900px;margin:auto}
-.brand{font-size:25px;font-weight:700}
-.sub{opacity:.9;margin-top:4px}
+.brand{font-size:25px;font-weight:700;letter-spacing:-.3px}
+.sub{opacity:.88;margin-top:4px;font-size:15px}
 nav{margin-top:18px;display:flex;gap:16px;flex-wrap:wrap}
-nav a{color:#fff;text-decoration:none;font-size:14px}
-main{background:#fff;margin-top:28px;margin-bottom:28px;padding:35px 42px;border:1px solid var(--border);border-radius:10px}
-h1{margin-top:0;color:var(--dark);font-size:30px}
-h2{color:var(--primary);font-size:21px;margin-top:30px}
-h3{color:var(--dark);font-size:17px}
-.notice{background:#eef8fa;border-left:4px solid var(--primary);padding:14px 16px;margin:20px 0}
-ul{padding-left:24px}
-table{width:100%;border-collapse:collapse;margin:15px 0}
-th,td{border:1px solid var(--border);padding:11px;text-align:left;vertical-align:top}
-th{background:#f1f6f7}
-.contact{background:#f7fafb;border:1px solid var(--border);padding:18px;border-radius:8px}
-footer{background:#fff;border-top:1px solid var(--border);padding:25px 20px}
-.footer-wrap{font-size:14px;color:#60727a}
-.small{font-size:13px;color:#60727a}
-a{color:#087f8c}
-@media(max-width:650px){main{margin:12px;padding:24px 18px}h1{font-size:25px}}
+nav a{color:#fff;text-decoration:none;font-size:14px;opacity:.9;transition:opacity .2s}
+nav a:hover{opacity:1;text-decoration:underline}
+main{background:#fff;margin:28px auto;padding:40px 46px;border:1px solid var(--border);border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+h1{color:var(--dark);font-size:30px;margin-bottom:6px;border-bottom:3px solid var(--primary);padding-bottom:12px}
+.effective{color:#607d8b;font-size:15px;margin-bottom:22px}
+h2{color:var(--primary);font-size:21px;margin-top:34px;margin-bottom:12px}
+h3{color:var(--dark);font-size:17px;margin-top:20px;margin-bottom:8px}
+p{margin-bottom:12px}
+.notice{background:#eef8fa;border-left:4px solid var(--primary);padding:16px 18px;margin:22px 0;border-radius:0 8px 8px 0;font-size:15px}
+.warning{background:#fff7ed;border-left:4px solid var(--orange);padding:16px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:15px}
+.success{background:#f0fdf4;border-left:4px solid var(--green);padding:16px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:15px}
+.danger{background:#fef2f2;border-left:4px solid var(--red);padding:16px 18px;margin:18px 0;border-radius:0 8px 8px 0;font-size:15px}
+ul,ol{padding-left:26px;margin-bottom:14px}
+li{margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:18px 0}
+th,td{border:1px solid var(--border);padding:12px 14px;text-align:left;vertical-align:top;font-size:15px}
+th{background:#f1f6f7;font-weight:600;color:var(--dark)}
+.contact-box{background:#f7fafb;border:1px solid var(--border);padding:22px;border-radius:10px;margin-top:18px}
+.contact-box p{margin-bottom:6px}
+.step-box{background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin:12px 0}
+.step-num{display:inline-block;width:30px;height:30px;background:var(--primary);color:#fff;border-radius:50%;text-align:center;line-height:30px;font-weight:700;font-size:14px;margin-right:10px}
+footer{background:var(--dark);color:#cbd5e1;padding:30px 20px}
+.footer-wrap{font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-wrap a{color:#94a3b8;text-decoration:none}
+.footer-wrap a:hover{color:#fff}
+a{color:var(--accent)}
+.small{font-size:13px;color:#78909c}
+.back-top{display:inline-block;margin-top:20px;padding:8px 18px;background:var(--primary);color:#fff;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600}
+.back-top:hover{background:#095e6e}
+@media(max-width:650px){main{margin:12px;padding:24px 18px}h1{font-size:24px}h2{font-size:19px}.footer-wrap{flex-direction:column}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
+
+<header>
+<div class="wrap">
 <div class="brand">Parchi Entry</div>
 <div class="sub">Software and digital services for faster data entry</div>
 <nav>
 <a href="https://parchientry.sbs/">Home</a>
-<a href="terms.html">Terms & Conditions</a>
+<a href="terms.html">Terms &amp; Conditions</a>
 <a href="privacy.html">Privacy Policy</a>
-<a href="refund.html">Refund Policy</a>
+<a href="refund.html">Refund &amp; Cancellation Policy</a>
+<a href="contact.html">Contact Us</a>
 </nav>
-</div></header>
+</div>
+</header>
+
 <main>
 
-<h1>Refund & Cancellation Policy</h1>
-<p><strong>Effective date:</strong> 14 August 2026</p>
+<h1>Refund &amp; Cancellation Policy</h1>
+<p class="effective"><strong>Effective Date:</strong> 14 August 2026 &nbsp;|&nbsp; <strong>Last Updated:</strong> 14 August 2026</p>
+
 <div class="notice">
-Parchi Entry provides digital software/services. Because digital credits and access can be delivered electronically, refund eligibility depends on whether the purchased digital service has been activated or used.
+<strong>ParchiEntry</strong> (operated by <strong>Prithwi Singh</strong>) provides digital software services including a Chrome Extension for data entry. Since digital services and credits are delivered electronically and instantly, refund eligibility depends on specific conditions outlined below. We are committed to fair and transparent refund practices.
 </div>
 
-<h2>1. Eligible Refund Situations</h2>
-<p>A refund may be considered in the following situations:</p>
+<!-- ===================== SECTION 1 ===================== -->
+<h2>1. Scope of This Policy</h2>
+<p>This Refund &amp; Cancellation Policy applies to all purchases made through the <strong>Parchi Entry</strong> website (<a href="https://parchientry.sbs/">https://parchientry.sbs/</a>) including:</p>
 <ul>
-<li><strong>Payment successful but service/credits were not activated</strong> because of a technical issue attributable to Parchi Entry.</li>
-<li><strong>Duplicate payment</strong> was made for the same plan/order and the duplicate amount has not been converted into a separate service.</li>
-<li><strong>Technical failure prevents delivery</strong> of the purchased digital service and the issue cannot reasonably be resolved.</li>
+<li>Monthly subscription plans (Starter ₹149, Standard ₹199, Pro ₹299, Plus ₹399)</li>
+<li>Credit recharges and top-ups</li>
+<li>Any other digital services or features purchased on the platform</li>
 </ul>
 
-<h2>2. When Refunds Are Normally Not Available</h2>
+<!-- ===================== SECTION 2 ===================== -->
+<h2>2. Refund Eligibility</h2>
+
+<h3>2.1 Eligible for Refund (Full or Partial)</h3>
+<div class="success">
+Refunds are available in the following scenarios:
+</div>
+<table>
+<thead>
+<tr><th>Scenario</th><th>Refund Type</th><th>Conditions</th></tr>
+</thead>
+<tbody>
+<tr><td>Payment deducted but service/credits not activated</td><td>Full Refund (100%)</td><td>Request must be raised within <strong>7 days</strong> of payment</td></tr>
+<tr><td>Double/duplicate payment charged</td><td>Full Refund of extra amount</td><td>Proof of duplicate transaction required</td></tr>
+<tr><td>Incorrect amount charged (higher than plan price)</td><td>Refund of excess amount</td><td>Transaction proof required</td></tr>
+<tr><td>Technical error preventing service access for the entire plan duration</td><td>Full Refund or Plan Extension</td><td>Error must be verified by our technical team</td></tr>
+<tr><td>Service/credits unused and request within 48 hours of purchase</td><td>Full Refund (100%)</td><td>Credits must be completely unused and account verified</td></tr>
+</tbody>
+</table>
+
+<h3>2.2 NOT Eligible for Refund</h3>
+<div class="danger">
+Refunds will <strong>NOT</strong> be provided in the following cases:
+</div>
 <ul>
-<li>Credits have already been used, consumed or partially consumed.</li>
-<li>The user purchased the wrong plan after the plan details and price were displayed before payment.</li>
-<li>The user no longer wants the service after successful activation or use.</li>
-<li>The issue is caused by the user's device, browser, internet connection or a third-party website/service outside our reasonable control.</li>
-<li>The account has been suspended because of misuse, fraud, unauthorised activity or violation of the Terms & Conditions.</li>
+<li>Credits or digital services that have already been <strong>activated and used</strong> (fully or partially)</li>
+<li>Subscription plans where the validity period has already <strong>expired</strong></li>
+<li>Refund request raised <strong>after 7 days</strong> of the original payment date</li>
+<li>"Change of mind" or "no longer need the service" after credits/service activation</li>
+<li>Violation of our <a href="terms.html">Terms &amp; Conditions</a> leading to account suspension</li>
+<li>Issues caused by user's own device, browser, internet connection, or third-party software</li>
 </ul>
 
-<h2>3. Refund Request Period</h2>
-<p>For an eligible transaction, the user should contact us as soon as possible and preferably within <strong>7 calendar days</strong> of the payment. Requests submitted later may be reviewed only where required by applicable law or where a technical/payment issue is clearly established.</p>
-
-<h2>4. How to Request a Refund</h2>
-<p>Please contact the business through the contact details displayed on the Parchi Entry website and provide:</p>
+<!-- ===================== SECTION 3 ===================== -->
+<h2>3. Cancellation Policy</h2>
+<p>Since Parchi Entry uses a <strong>manual monthly recharge model</strong> (not auto-recurring), there is no automatic subscription renewal:</p>
 <ul>
-<li>Name and registered email/mobile number.</li>
-<li>Payment/order reference or transaction ID.</li>
-<li>Date and amount of payment.</li>
-<li>A brief description of the issue.</li>
+<li>Your plan/credits are valid for <strong>one month (30 days)</strong> from the date of purchase</li>
+<li>After expiry, the plan simply stops — there is <strong>no auto-renewal</strong> and no further charges</li>
+<li>You can choose to recharge again at any time by purchasing a new plan</li>
+<li>If you do not wish to continue, simply do not recharge — no cancellation action is required</li>
 </ul>
-<p>We may request additional information needed to verify the transaction.</p>
+<div class="warning">
+<strong>Note:</strong> Unused credits or remaining validity at the time of plan expiry will <strong>not</strong> be carried forward or refunded. Please ensure you use your credits within the validity period.
+</div>
 
-<h2>5. Refund Processing</h2>
-<p>After verification, an approved refund will normally be initiated to the original payment method or through the applicable payment channel. The time taken for the amount to appear in the user's account may depend on the payment provider or bank.</p>
+<!-- ===================== SECTION 4 ===================== -->
+<h2>4. How to Request a Refund (Step-by-Step)</h2>
+<p>To request a refund, please follow these steps:</p>
 
-<h2>6. Cancellation</h2>
-<p>A digital plan may be cancelled before activation where technically possible. Once a digital plan or credits have been activated or used, cancellation does not automatically create a right to a refund.</p>
+<div class="step-box">
+<p><span class="step-num">1</span><strong>Contact Us via Email</strong></p>
+<p>Send an email to <a href="mailto:gautamenetworking@gmail.com">gautamenetworking@gmail.com</a> with the subject line: <strong>"Refund Request – [Your Name]"</strong></p>
+</div>
 
-<h2>7. Payment Provider Disputes</h2>
-<p>For a payment made through a third-party payment provider, the transaction may also be subject to that provider's applicable rules. We will cooperate with legitimate payment disputes and provide transaction information where required.</p>
+<div class="step-box">
+<p><span class="step-num">2</span><strong>Provide Required Details</strong></p>
+<p>Include the following information in your email:</p>
+<ul>
+<li>Your registered name and email/phone number</li>
+<li>Transaction ID or payment reference number</li>
+<li>Date and amount of payment</li>
+<li>Plan purchased (Starter/Standard/Pro/Plus)</li>
+<li>Reason for refund request</li>
+<li>Screenshot of payment confirmation (if available)</li>
+</ul>
+</div>
 
-<h2>8. Contact</h2>
-<div class="contact">
+<div class="step-box">
+<p><span class="step-num">3</span><strong>Verification &amp; Review</strong></p>
+<p>Our team will verify your request and review the transaction details. You may be contacted for additional information if needed.</p>
+</div>
+
+<div class="step-box">
+<p><span class="step-num">4</span><strong>Refund Decision</strong></p>
+<p>You will receive a confirmation email within <strong>2-3 business days</strong> of your request, informing you whether the refund is approved or rejected (with reason).</p>
+</div>
+
+<div class="step-box">
+<p><span class="step-num">5</span><strong>Refund Processing</strong></p>
+<p>Approved refunds will be processed to your original payment method within <strong>5-7 business days</strong> from the date of approval.</p>
+</div>
+
+<p>You can also contact us by phone at <a href="tel:+917737081911">+91 7737081911</a> (Monday to Saturday, 10:00 AM – 6:00 PM IST) for refund-related queries.</p>
+
+<!-- ===================== SECTION 5 ===================== -->
+<h2>5. Refund Timeline Summary</h2>
+<table>
+<thead>
+<tr><th>Stage</th><th>Timeline</th></tr>
+</thead>
+<tbody>
+<tr><td>Refund request window (from date of payment)</td><td>Within <strong>7 calendar days</strong></td></tr>
+<tr><td>Acknowledgment of refund request</td><td>Within <strong>24-48 hours</strong></td></tr>
+<tr><td>Refund decision communication</td><td>Within <strong>2-3 business days</strong></td></tr>
+<tr><td>Refund credited to original payment method</td><td>Within <strong>5-7 business days</strong> after approval</td></tr>
+<tr><td>Bank/UPI processing time (may vary by bank)</td><td>Additional <strong>2-5 business days</strong></td></tr>
+</tbody>
+</table>
+<p class="small"><strong>Total estimated time:</strong> Up to 10-15 business days from the date of request, depending on your bank's processing time.</p>
+
+<!-- ===================== SECTION 6 ===================== -->
+<h2>6. Refund Method</h2>
+<ul>
+<li>Refunds will always be processed to the <strong>original payment method</strong> used for the transaction (e.g., UPI, debit card, credit card, net banking)</li>
+<li>We do not issue refunds in cash, cheque, or to a different payment method</li>
+<li>In rare cases where the original payment method is unavailable, we will coordinate with you for an alternative refund method</li>
+</ul>
+
+<!-- ===================== SECTION 7 ===================== -->
+<h2>7. Failed Transactions &amp; Pending Payments</h2>
+<div class="warning">
+If money has been deducted from your account but the transaction shows as <strong>"failed"</strong> or <strong>"pending"</strong> on our system:
+</div>
+<ul>
+<li>In most cases, the amount is automatically reversed by your bank within <strong>3-5 business days</strong></li>
+<li>If not reversed automatically, contact us with the transaction details and we will initiate the refund process</li>
+<li>Please check your bank statement or UPI app before raising a refund request for failed transactions</li>
+</ul>
+
+<!-- ===================== SECTION 8 ===================== -->
+<h2>8. Dispute Resolution</h2>
+<p>If you are not satisfied with the refund decision, you may:</p>
+<ol>
+<li>Reply to the refund decision email with additional details or supporting evidence</li>
+<li>Contact us by phone at <a href="tel:+917737081911">+91 7737081911</a> to discuss the matter</li>
+<li>We will review the dispute and provide a final decision within <strong>7 business days</strong></li>
+</ol>
+<p>Our goal is to resolve every dispute fairly and amicably.</p>
+
+<!-- ===================== SECTION 9 ===================== -->
+<h2>9. Changes to This Policy</h2>
+<p>We reserve the right to modify this Refund &amp; Cancellation Policy at any time. Any changes will be posted on this page with an updated "Last Updated" date. Purchases made before the policy change will be governed by the policy in effect at the time of purchase.</p>
+
+<!-- ===================== SECTION 10 ===================== -->
+<h2>10. Contact Us for Refund Queries</h2>
+<p>For any refund or cancellation related queries, please contact:</p>
+<div class="contact-box">
+<p><strong>ParchiEntry</strong></p>
+<p><strong>Proprietor:</strong> Prithwi Singh</p>
+<p><strong>Address:</strong> Nokha, Bikaner, Rajasthan – 334803, India</p>
+<p><strong>Email:</strong> <a href="mailto:gautamenetworking@gmail.com">gautamenetworking@gmail.com</a></p>
+<p><strong>Phone:</strong> <a href="tel:+917737081911">+91 7737081911</a> (Mon–Sat, 10 AM – 6 PM IST)</p>
 <p><strong>Website:</strong> <a href="https://parchientry.sbs/">https://parchientry.sbs/</a></p>
-<p>For refund and payment support, please use the current business contact details displayed on the Parchi Entry website.</p>
-<p class="small">Important: add your real support email address and mobile number to the website before submitting this policy for payment-provider verification.</p>
 </div>
+
+<a href="#" class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Back to Top</a>
 
 </main>
-<footer><div class="footer-wrap">
-<strong>Parchi Entry</strong><br>
-Digital software/service business. This website provides information about the Parchi Entry software and related digital services.
-<p class="small">Last updated: 14 August 2026</p>
-</div></footer>
-</body></html>
+
+<footer>
+<div class="footer-wrap">
+<div>© 2026 ParchiEntry. All rights reserved. | Operated by Prithwi Singh</div>
+<div>
+<a href="terms.html">Terms &amp; Conditions</a> &nbsp;|&nbsp;
+<a href="privacy.html">Privacy Policy</a> &nbsp;|&nbsp;
+<a href="refund.html">Refund Policy</a> &nbsp;|&nbsp;
+<a href="contact.html">Contact Us</a>
+</div>
+</div>
+</footer>
+
+</body>
+</html>
