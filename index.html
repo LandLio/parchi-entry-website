@@ -1,90 +1,620 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Parchi Entry Extension - fast and easy data entry Chrome Extension. Manual monthly recharge with credits and one-month validity.">
-<title>Parchi Entry Extension | Fast Data Entry</title>
-<style>
-:root{--p:#2563eb;--d:#0f172a;--m:#64748b;--bg:#f8fafc;--w:#fff;--b:#e2e8f0;--g:#16a34a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--d);background:var(--bg);line-height:1.6}
-.container{width:min(1120px,92%);margin:auto}header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--b)}
-.nav{height:70px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:21px;font-weight:800;color:var(--p)}nav a{margin-left:20px;text-decoration:none;color:#334155;font-weight:600}
-.hero{padding:82px 0;background:linear-gradient(180deg,#eff6ff,#fff)}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center}
-.badge{display:inline-block;background:#dbeafe;color:#1d4ed8;padding:7px 13px;border-radius:99px;font-size:13px;font-weight:700}h1{font-size:48px;line-height:1.1;margin:18px 0 14px}.hero p{font-size:19px;color:var(--m)}
-.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-block;padding:13px 20px;border-radius:10px;text-decoration:none;font-weight:700}.primary{background:var(--p);color:#fff}.secondary{background:#fff;color:var(--d);border:1px solid var(--b)}
-.card{background:#fff;border:1px solid var(--b);border-radius:18px;padding:26px;box-shadow:0 16px 45px rgba(15,23,42,.08)}.big{font-size:42px;font-weight:800;color:var(--p)}
-section{padding:70px 0}.alt{background:#fff}.title{text-align:center;max-width:700px;margin:0 auto 40px}.title h2{font-size:34px;margin:0 0 8px}.title p{color:var(--m)}
-.features,.steps,.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature,.step,.plan{background:#fff;border:1px solid var(--b);border-radius:16px;padding:23px}.feature h3,.step h3{margin:8px 0}.feature p,.step p{color:var(--m);margin:0}.icon{font-size:29px}
-.steps{grid-template-columns:repeat(4,1fr)}.num{width:34px;height:34px;border-radius:50%;background:#dbeafe;color:#1d4ed8;display:grid;place-items:center;font-weight:800}
-.plans{grid-template-columns:repeat(4,1fr)}.plan{text-align:center;position:relative}.plan h3{margin:0}.amount{font-size:34px;font-weight:800;margin:10px}.plan ul{text-align:left;color:var(--m);padding-left:20px}.plan .btn{width:100%}.popular{border:2px solid var(--p)}.tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--p);color:#fff;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700}
-.notice{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:15px;color:#166534;margin-top:18px}.warning{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:15px;color:#9a3412}
-.faq{max-width:850px;margin:auto}.faq details{background:#fff;border:1px solid var(--b);border-radius:12px;padding:16px 19px;margin:10px 0}.faq summary{font-weight:700;cursor:pointer}
-.contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}.small{font-size:13px;color:var(--m)}footer{background:var(--d);color:#cbd5e1;padding:36px 0}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:#cbd5e1}
-@media(max-width:850px){.grid,.contact{grid-template-columns:1fr}.features,.plans{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}h1{font-size:40px}nav{display:none}}
-@media(max-width:560px){.features,.plans,.steps{grid-template-columns:1fr}h1{font-size:34px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parchi Entry — Fast Medical Data Entry Automation</title>
+  <meta name="description" content="Supercharge medical and dispensing data entry with Parchi Entry Chrome Extension. 10x faster injection, auto batch matching, and real-time sync.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #07070e;
+      --card-bg: #0f0f23;
+      --card-border: rgba(124, 106, 255, 0.2);
+      --accent: #7c6aff;
+      --accent-green: #00e094;
+      --accent-gold: #ffd54f;
+      --text-main: #eaeaf5;
+      --text-muted: #9d9db8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    /* Header */
+    .header {
+      background: rgba(14, 14, 36, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #7c6aff, #00e094);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent-green); }
+    .btn-header {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #7c6aff, #9d8cff);
+      color: #fff;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(124, 106, 255, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-header:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(124, 106, 255, 0.5); }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 20px 60px 20px;
+      text-align: center;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(124, 106, 255, 0.12);
+      border: 1px solid rgba(124, 106, 255, 0.35);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-green);
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+    }
+    .hero h1 {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #ffffff 30%, #b0b0dc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, #7c6aff, #00e094);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto 36px auto;
+      line-height: 1.7;
+    }
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      padding: 14px 28px;
+      background: linear-gradient(135deg, #00e094, #00b87a);
+      color: #07070e;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(0, 224, 148, 0.35);
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0, 224, 148, 0.5); }
+    .btn-secondary {
+      padding: 14px 28px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      color: #fff;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+
+    /* Features */
+    .features {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .section-subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 48px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 224, 148, 0.4);
+    }
+    .feature-icon { font-size: 36px; margin-bottom: 16px; }
+    .feature-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+    .feature-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+    /* Pricing Section */
+    .pricing {
+      padding: 60px 20px 80px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+    .pricing-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+    }
+    .pricing-card.featured {
+      background: linear-gradient(145deg, #121235, #191945);
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 30px rgba(124, 106, 255, 0.25);
+    }
+    .pricing-card.vip {
+      background: linear-gradient(145deg, #0e1e24, #122933);
+      border: 2px solid var(--accent-green);
+      box-shadow: 0 0 30px rgba(0, 224, 148, 0.2);
+    }
+    .plan-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 14px;
+      align-self: flex-start;
+      letter-spacing: 0.5px;
+    }
+    .badge-gray { background: rgba(255,255,255,0.1); color: #fff; }
+    .badge-purple { background: var(--accent); color: #fff; }
+    .badge-green { background: var(--accent-green); color: #07070e; }
+    .plan-name { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+    .plan-price-wrap { display: flex; align-items: baseline; gap: 4px; margin: 12px 0 16px 0; }
+    .plan-price { font-size: 36px; font-weight: 900; color: #fff; }
+    .plan-period { font-size: 13px; color: var(--text-muted); }
+    .plan-features { list-style: none; margin: 20px 0 26px 0; padding: 0; }
+    .plan-features li {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .plan-features li strong { color: #fff; }
+    .btn-plan {
+      width: 100%;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: none;
+      display: block;
+    }
+    .btn-plan-green {
+      background: linear-gradient(135deg, #00e094, #00b87a);
+      color: #07070e;
+      box-shadow: 0 4px 15px rgba(0, 224, 148, 0.3);
+    }
+    .btn-plan-green:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 224, 148, 0.45); }
+    .btn-plan-purple {
+      background: linear-gradient(135deg, #7c6aff, #9d8cff);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(124, 106, 255, 0.3);
+    }
+    .btn-plan-purple:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(124, 106, 255, 0.45); }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(7, 7, 14, 0.95);
+      backdrop-filter: blur(8px);
+      z-index: 99999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-card {
+      background: linear-gradient(145deg, #131330, #1a1a45);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 32px 28px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px; right: 14px;
+      background: rgba(255,255,255,0.08);
+      border: none;
+      color: #fff;
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .modal-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .modal-subtitle { font-size: 12px; color: var(--text-muted); margin-bottom: 20px; }
+    .modal-input {
+      width: 100%;
+      padding: 13px 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 14px;
+      margin-bottom: 16px;
+      outline: none;
+    }
+    .modal-input:focus { border-color: var(--accent-green); }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--card-border);
+      background: #04040a;
+      padding: 50px 20px 30px 20px;
+    }
+    .footer-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    @media (max-width: 768px) {
+      .footer-container { grid-template-columns: 1fr; gap: 30px; }
+      .hero h1 { font-size: 32px; }
+      .nav-links { display: none; }
+    }
+    .footer-brand h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .footer-brand p { font-size: 13px; color: var(--text-muted); line-height: 1.7; max-width: 380px; }
+    .footer-col h4 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; padding: 0; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { color: var(--text-muted); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--accent-green); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .trust-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 224, 148, 0.08);
+      border: 1px solid rgba(0, 224, 148, 0.2);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-green);
+    }
+  </style>
 </head>
 <body>
-<header><div class="container nav"><div class="logo">Parchi Entry Extension</div><nav><a href="#features">Features</a><a href="#plans">Plans</a><a href="#recharge">Recharge</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav></div></header>
 
-<main>
-<section class="hero"><div class="container grid"><div>
-<span class="badge">Chrome Extension • Monthly Recharge</span>
-<h1>Data Entry को तेज़ और आसान बनाएं</h1>
-<p>Repetitive data-entry work को कम steps में पूरा करने में मदद करने वाला Chrome Extension। Common entries, shortcuts और assisted workflow के साथ आपका रोज़ का समय बचाने के लिए बनाया गया।</p>
-<div class="buttons"><a class="btn primary" href="#plans">Plans देखें</a><a class="btn secondary" href="#recharge">Recharge कैसे करें?</a></div>
-</div><div class="card"><div class="small">Simple prepaid model</div><div class="big">Recharge → Credits</div><p>आप जितना plan recharge करेंगे, उसी के अनुसार credits मिलेंगे और वे एक महीने की validity तक इस्तेमाल किए जा सकेंगे।</p><div class="notice"><strong>No Auto Pay.</strong><br>अगले महीने कोई automatic recharge नहीं होगा। जरूरत होने पर user खुद फिर recharge करेगा।</div></div></div></section>
+  <!-- Header -->
+  <header class="header">
+    <a href="#" class="logo">⚡ Parchi Entry</a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="refund.html">Refund</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+    <a href="#pricing" class="btn-header">Get Started</a>
+  </header>
 
-<section id="features"><div class="container"><div class="title"><h2>मुख्य Features</h2><p>रोज़ के repetitive data-entry workflow को आसान बनाने के लिए practical tools.</p></div>
-<div class="features">
-<div class="feature"><div class="icon">⚡</div><h3>Fast Entry</h3><p>बार-बार होने वाली entries को कम steps में पूरा करने में मदद।</p></div>
-<div class="feature"><div class="icon">⌨️</div><h3>Hotkeys</h3><p>Frequently used entries/groups के लिए shortcut keys का support।</p></div>
-<div class="feature"><div class="icon">🔎</div><h3>Easy Selection</h3><p>Patient और commonly used data को जल्दी select करने में सहायता।</p></div>
-<div class="feature"><div class="icon">📦</div><h3>Stock Support</h3><p>Stock और patient list जैसे workflow data के साथ काम करने के लिए बनाया गया।</p></div>
-<div class="feature"><div class="icon">🧾</div><h3>Billing Support</h3><p>जहाँ उपलब्ध हो, billing workflow को भी तेज़ करने में सहायता।</p></div>
-<div class="feature"><div class="icon">🎟️</div><h3>Credit System</h3><p>Recharge के बाद मिलने वाले credits validity के साथ manage किए जाते हैं।</p></div>
-</div></div></section>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">🚀 2026 EDITION — FAST MEDICAL DATA AUTOMATION</div>
+    <h1>Supercharge Your Data Entry with <span>Instant Automation</span></h1>
+    <p>Auto batch matching, real-time stock sync, and 10x faster injection directly in your browser. Designed for high-volume healthcare and dispensing operators.</p>
+    <div class="hero-cta">
+      <a href="#pricing" class="btn-primary">Get 20 Days Free Trial</a>
+      <a href="#pricing" class="btn-secondary">View Pricing Plans →</a>
+    </div>
+  </section>
 
-<section id="recharge" class="alt"><div class="container"><div class="title"><h2>Recharge कैसे काम करता है?</h2><p>यह recurring subscription नहीं है। यह prepaid monthly recharge model है।</p></div>
-<div class="steps">
-<div class="step"><div class="num">1</div><h3>Plan चुनें</h3><p>अपनी जरूरत के अनुसार ₹149, ₹199, ₹299 या ₹399 plan चुनें।</p></div>
-<div class="step"><div class="num">2</div><h3>Manual Recharge</h3><p>User खुद payment करता है। कोई automatic payment या auto-renewal नहीं है।</p></div>
-<div class="step"><div class="num">3</div><h3>Credits मिलें</h3><p>Payment verify होने के बाद selected plan के credits account में activate होते हैं।</p></div>
-<div class="step"><div class="num">4</div><h3>1 Month Validity</h3><p>Credits recharge की validity तक usable रहते हैं। Validity खत्म होते ही unused credits expire हो जाते हैं।</p></div>
-</div>
-<div class="warning" style="margin-top:22px"><strong>महत्वपूर्ण:</strong> Validity समाप्त होने पर बचे हुए credits carry forward नहीं होते। अगले महीने इस्तेमाल जारी रखने के लिए नया recharge करना होगा।</div>
-</div></section>
+  <!-- Features -->
+  <section class="features" id="features">
+    <div class="section-title">Engineered for Maximum Speed</div>
+    <div class="section-subtitle">Cut data entry time from 5 minutes down to 10 seconds per entry.</div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">10x Speed Injection</div>
+        <div class="feature-desc">Automatic form filling and rapid multi-item dispatch without manual dropdown hunting.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📦</div>
+        <div class="feature-title">Smart Batch & Expiry Match</div>
+        <div class="feature-desc">Instantly selects the optimal active batch and earliest expiry automatically from stock report.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <div class="feature-title">Real-Time Server Sync</div>
+        <div class="feature-desc">Direct cloud connection for seamless stock updates, doctor profiles, and quota management.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <div class="feature-title">100% Browser Native</div>
+        <div class="feature-desc">Runs smoothly inside Chrome with local offline caching and zero external installation hassles.</div>
+      </div>
+    </div>
+  </section>
 
-<section id="plans"><div class="container"><div class="title"><h2>Monthly Recharge Plans</h2><p>एक बार recharge करें और selected plan की validity के दौरान credits इस्तेमाल करें।</p></div>
-<div class="plans">
-<div class="plan"><h3>Starter</h3><div class="amount">₹149</div><ul><li>Monthly credits</li><li>1 month validity</li><li>No auto-renewal</li></ul><a class="btn primary" href="#contact">Recharge</a></div>
-<div class="plan popular"><span class="tag">POPULAR</span><h3>Standard</h3><div class="amount">₹199</div><ul><li>Monthly credits</li><li>1 month validity</li><li>No auto-renewal</li></ul><a class="btn primary" href="#contact">Recharge</a></div>
-<div class="plan"><h3>Pro</h3><div class="amount">₹299</div><ul><li>Monthly credits</li><li>1 month validity</li><li>No auto-renewal</li></ul><a class="btn primary" href="#contact">Recharge</a></div>
-<div class="plan"><h3>Plus</h3><div class="amount">₹399</div><ul><li>Monthly credits</li><li>1 month validity</li><li>No auto-renewal</li></ul><a class="btn primary" href="#contact">Recharge</a></div>
-</div>
-<p class="small" style="text-align:center;margin-top:20px">Plan के exact credits और activation details payment/activation screen पर स्पष्ट रूप से दिखाए जाएंगे।</p>
-</div></section>
+  <!-- Pricing -->
+  <section class="pricing" id="pricing">
+    <div class="section-title">Transparent & Affordable Pricing</div>
+    <div class="section-subtitle">Start with 20 days free trial. Upgrade anytime with flexible options.</div>
+    <div class="pricing-grid">
 
-<section class="alt"><div class="container"><div class="title"><h2>किसके लिए उपयोगी?</h2><p>ऐसे users जिनका रोज़ का काम repetitive data entry पर निर्भर है।</p></div><div class="features">
-<div class="feature"><h3>Regular Data Entry</h3><p>बार-बार एक जैसी fields भरने वाले users के लिए।</p></div>
-<div class="feature"><h3>Busy Workflows</h3><p>जहाँ ज्यादा entries कम समय में पूरी करनी होती हैं।</p></div>
-<div class="feature"><h3>Frequent Users</h3><p>Shortcuts और assisted entry से रोज़ समय बचाने के लिए।</p></div>
-</div></div></section>
+      <!-- Free Trial -->
+      <div class="pricing-card">
+        <div>
+          <span class="plan-badge badge-gray">🆓 TRIAL</span>
+          <div class="plan-name">Free Trial</div>
+          <div class="plan-price-wrap">
+            <div class="plan-price">₹0</div>
+            <div class="plan-period">/ 20 Days</div>
+          </div>
+          <p style="font-size:12px;color:var(--text-muted);">For new operators to test full speed features.</p>
+          <ul class="plan-features">
+            <li>✅ <strong>10,000 Credits</strong> Included</li>
+            <li>✅ <strong>20 Days</strong> Full Validity</li>
+            <li>✅ Auto Batch & Stock Match</li>
+            <li>✅ Live In-App Chat Support</li>
+          </ul>
+        </div>
+        <a href="#pricing" onclick="openCheckout('0', 'Free Trial')" class="btn-plan btn-secondary">Get 20 Days Free</a>
+      </div>
 
-<section id="faq"><div class="container"><div class="title"><h2>FAQ</h2></div><div class="faq">
-<details><summary>क्या यह subscription auto-renew होता है?</summary><p>नहीं। इसमें Auto Pay या Auto Renewal नहीं है। हर महीने user को खुद नया recharge करना होता है।</p></details>
-<details><summary>Validity कितने समय की है?</summary><p>हर successful recharge की validity एक महीने की है।</p></details>
-<details><summary>Validity खत्म होने पर बचे credits का क्या होगा?</summary><p>बचे हुए credits expire हो जाते हैं और carry forward नहीं होते। अगले महीने नया recharge करना होगा।</p></details>
-<details><summary>Payment के बाद credits कैसे मिलेंगे?</summary><p>Payment verify होने के बाद selected plan के credits account में activate किए जाते हैं।</p></details>
-<details><summary>क्या यह किसी सरकारी website का official software है?</summary><p>नहीं। यह एक independent third-party Chrome extension है और किसी सरकारी विभाग की official application/service नहीं है।</p></details>
-<details><summary>Support कैसे मिलेगा?</summary><p>Email के माध्यम से support के लिए संपर्क करें: gautamenetworking@gmail.com</p></details>
-</div></div></section>
+      <!-- Main Direct Paid Plan (₹399) -->
+      <div class="pricing-card featured">
+        <div>
+          <span class="plan-badge badge-purple">⚡ DIRECT FULL ACCESS</span>
+          <div class="plan-name">Standard Monthly Plan</div>
+          <div class="plan-price-wrap">
+            <div class="plan-price">₹399</div>
+            <div class="plan-period">/ 30 Days</div>
+          </div>
+          <p style="font-size:12px;color:var(--text-muted);">Instant full activation without any referral requirements.</p>
+          <ul class="plan-features">
+            <li>✅ <strong>12,000 Credits</strong> Included</li>
+            <li>✅ <strong>30 Days</strong> Full Validity</li>
+            <li>✅ High-Speed Server Sync</li>
+            <li>✅ Instant Direct Activation</li>
+            <li>✅ Referral Code Access Included</li>
+          </ul>
+        </div>
+        <button onclick="openCheckout('399', 'Standard Monthly Plan')" class="btn-plan btn-plan-green" style="font-size:15px;padding:14px;">Buy Now (₹399 Plan) →</button>
+      </div>
 
-<section id="contact"><div class="container"><div class="title"><h2>Contact & Support</h2><p>Activation, recharge या software से जुड़ी सहायता के लिए संपर्क करें।</p></div>
-<div class="contact"><div class="card"><h3>Support Email</h3><p><strong>gautamenetworking@gmail.com</strong></p><p class="small">कृपया support request में अपना registered email और transaction reference शामिल करें।</p></div>
-<div class="card"><h3>Responsible Use</h3><p>Software का उपयोग केवल authorized accounts और legitimate data-entry work के लिए करें। संबंधित website/service की terms और applicable rules का पालन करना user की जिम्मेदारी है।</p></div></div></div></section>
-</main>
+      <!-- In-App Referral Discount Tiers -->
+      <div class="pricing-card" style="background:linear-gradient(145deg, #0e122b, #151838);border:1px dashed rgba(124,106,255,0.4);">
+        <div>
+          <span class="plan-badge badge-green">🎁 IN-APP DISCOUNTS</span>
+          <div class="plan-name">Referral Discount Tiers</div>
+          <div class="plan-price-wrap">
+            <div class="plan-price" style="font-size:26px;color:#00e094;">₹299 / ₹249</div>
+            <div class="plan-period">/ month</div>
+          </div>
+          <p style="font-size:12px;color:var(--text-muted);">Refer colleagues inside extension to unlock permanent savings.</p>
+          <ul class="plan-features">
+            <li>🔒 <strong>1 Referral:</strong> ₹299 / month</li>
+            <li>🔥 <strong>2 Referrals:</strong> ₹249 / month VIP</li>
+            <li>✅ 12,000 Monthly Credits</li>
+            <li>✅ Unlocked inside Extension</li>
+          </ul>
+        </div>
+        <a href="terms.html" class="btn-plan btn-secondary" style="border:1px solid rgba(0,224,148,0.4);color:#00e094;">View Plan Terms & Rules →</a>
+      </div>
 
-<footer><div class="container foot"><div><strong>Parchi Entry Extension</strong><br><span class="small">Fast & Easy Data Entry</span></div><div><a href="privacy.html">Privacy Policy</a> &nbsp; | &nbsp; <a href="terms.html">Terms & Conditions</a> &nbsp; | &nbsp; <a href="refund.html">Refund Policy</a></div></div></footer>
-</body></html>
+    </div>
+
+    <!-- Referral VIP Banner -->
+    <div style="margin-top:30px;background:linear-gradient(135deg,rgba(0,224,148,0.08),rgba(124,106,255,0.08));border:1px solid var(--accent-green);border-radius:14px;padding:18px 24px;text-align:center;">
+      <div style="font-size:15px;font-weight:800;color:var(--accent-green);margin-bottom:4px;">💡 1 Referral = ₹299 /mo | 2 Referrals = ₹249 /mo VIP (Unlock in Extension)</div>
+      <div style="font-size:12.5px;color:var(--text-muted);">
+        Direct website purchase rate is ₹399. You can easily reduce your monthly cost to ₹249 permanently by referring 2 friends in the Extension! <a href="terms.html" style="color:var(--accent-green);font-weight:700;">Learn How →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeCheckout()">✕</button>
+      <div style="font-size:36px;margin-bottom:10px;">💳</div>
+      <div class="modal-title" id="modalPlanTitle">Subscribe to Plan</div>
+      <div class="modal-subtitle">Apni Google Email enter karein (jispar Extension login hai):</div>
+
+      <div style="margin:20px 0 16px 0;">
+        <input type="email" id="checkoutEmail" class="modal-input" placeholder="e.g. yourname@gmail.com" autocomplete="email" required autofocus style="width:100%;padding:14px 16px;background:rgba(255,255,255,0.06);border:1.5px solid var(--accent);border-radius:10px;color:#fff;font-size:15px;outline:none;box-sizing:border-box;">
+      </div>
+
+      <button id="proceedPayBtn" onclick="proceedToPayU()" class="btn-plan btn-plan-green" style="padding:14px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;">
+        <span>Proceed to PayU Checkout →</span>
+      </button>
+
+      <div style="margin-top:16px;text-align:center;font-size:11px;color:var(--text-muted);">
+        🔒 256-Bit SSL Encrypted & RBI Authorized PayU Gateway
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>⚡ Parchi Entry</h3>
+        <p>Advanced data entry acceleration and browser automation software for healthcare operators across India.</p>
+        <div style="margin-top:14px;" class="trust-badge">🛡️ Verified PayU Payment Gateway</div>
+      </div>
+      <div class="footer-col">
+        <h4>Legal & Policies</h4>
+        <ul>
+          <li><a href="terms.html">Terms & Conditions</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="refund.html">Refund & Cancellation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support & Help</h4>
+        <ul>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><span style="font-size:13px;color:var(--text-muted);">Email: gautamenetworking@gmail.com</span></li>
+          <li><span style="font-size:13px;color:var(--text-muted);">Location: Rajasthan, India</span></li>
+          <li><span style="font-size:12px;color:var(--accent-green);font-weight:600;">Mon–Fri: 8–10 AM & 4–8 PM</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Parchi Entry. All rights reserved.</div>
+      <div>Designed for Maximum Compliance with PayU India & IT Act 2000.</div>
+    </div>
+  </footer>
+
+  <script>
+    let currentSelectedAmount = '399';
+
+    function openCheckout(amount, planTitle) {
+      if (amount === '0') {
+        alert("🎉 Free Trial activate karne ke liye Extension install karein aur Google Login karein!");
+        return;
+      }
+      currentSelectedAmount = amount;
+      document.getElementById('modalPlanTitle').textContent = 'Subscribe: ' + planTitle + ' (₹' + amount + ')';
+      document.getElementById('checkoutModal').classList.add('active');
+      setTimeout(() => {
+        const input = document.getElementById('checkoutEmail');
+        if (input) input.focus();
+      }, 100);
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkoutModal').classList.remove('active');
+    }
+
+    function proceedToPayU() {
+      const email = document.getElementById('checkoutEmail').value.trim();
+      if (!email || !email.includes('@')) {
+        alert('⚠️ Kripya sahi Google Email address enter karein!');
+        document.getElementById('checkoutEmail').focus();
+        return;
+      }
+      const payUrl = 'https://worthy-eagle-1409.landlio.deno.net/pay?amount=' + encodeURIComponent(currentSelectedAmount) + '&email=' + encodeURIComponent(email);
+      window.location.href = payUrl;
+    }
+
+    // Allow Enter key to submit
+    document.addEventListener('DOMContentLoaded', () => {
+      const emailInput = document.getElementById('checkoutEmail');
+      if (emailInput) {
+        emailInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') proceedToPayU();
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
