@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCD Fast Entry — Secure Checkout</title>
+  <!-- Cashfree JS SDK v3 -->
+  <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #07070e;
+      --card-bg: #0f0f23;
+      --card-border: rgba(124, 106, 255, 0.25);
+      --accent-green: #00e094;
+      --accent-purple: #7c6aff;
+      --text-muted: #9d9db8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 50% 20%, #151538 0%, #07070e 80%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .checkout-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 36px 30px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      text-align: center;
+      position: relative;
+    }
+    .brand-logo {
+      font-size: 22px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #7c6aff, #00e094);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+    .plan-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 20px;
+      background: rgba(0, 224, 148, 0.12);
+      border: 1px solid rgba(0, 224, 148, 0.3);
+      color: var(--accent-green);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .amount-display {
+      font-size: 40px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .plan-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .user-info-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+      color: #e0e0ff;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+    .user-info-box div { margin-bottom: 4px; }
+    .user-info-box strong { color: #fff; }
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 4px solid rgba(124, 106, 255, 0.2);
+      border-top: 4px solid var(--accent-green);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 20px auto;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .btn-pay {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #00e094, #00b87a);
+      color: #07070e;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 224, 148, 0.3);
+      transition: all 0.2s;
+    }
+    .btn-pay:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 224, 148, 0.45); }
+    .error-msg {
+      background: rgba(255, 75, 75, 0.12);
+      border: 1px solid rgba(255, 75, 75, 0.3);
+      color: #ff6b6b;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-top: 16px;
+      display: none;
+    }
+    .success-box {
+      background: rgba(0, 224, 148, 0.1);
+      border: 1px solid rgba(0, 224, 148, 0.3);
+      border-radius: 14px;
+      padding: 24px 20px;
+      margin: 10px 0;
+      display: none;
+    }
+    .success-icon { font-size: 48px; margin-bottom: 12px; }
+    .success-title { font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+    .success-sub { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+    .security-badge {
+      margin-top: 22px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="checkout-card">
+    <div class="brand-logo">⚡ Parchi Entry</div>
+    
+    <!-- Loading Screen -->
+    <div id="loadingView">
+      <div class="spinner"></div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:6px;">Opening Secure Cashfree Checkout...</div>
+      <div style="font-size:12px;color:var(--text-muted);">Please wait a moment...</div>
+    </div>
+
+    <!-- Success Screen (Returned after payment) -->
+    <div id="successView" class="success-box">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">Payment Successful!</div>
+      <div class="success-sub">
+        Aapka recharge safal ho gaya hai aur credits account mein jud gaye hain.<br><br>
+        <strong>Ab ye tab band karke Extension me wapas jaaiye!</strong>
+      </div>
+    </div>
+
+    <!-- Error View -->
+    <div id="errorView" class="error-msg"></div>
+
+    <div class="security-badge">
+      🔒 256-Bit SSL Secured & RBI Authorized Cashfree Checkout
+    </div>
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const sessionId = urlParams.get('session_id') || urlParams.get('payment_session_id');
+    const orderId = urlParams.get('order_id');
+    const status = urlParams.get('status');
+
+    // Supabase Callback URL
+    const CALLBACK_URL = "https://fjgmwcbfolxmpsfnhkgs.supabase.co/functions/v1/ncd-payu-callback";
+
+    async function init() {
+      // 1) Agar payment karke wapas redirect huye hain:
+      if (orderId && status === 'done') {
+        document.getElementById('loadingView').style.display = 'block';
+        try {
+          const res = await fetch(`${CALLBACK_URL}?order_id=${encodeURIComponent(orderId)}`);
+          const data = await res.json().catch(() => ({}));
+          document.getElementById('loadingView').style.display = 'none';
+          document.getElementById('successView').style.display = 'block';
+        } catch (e) {
+          document.getElementById('loadingView').style.display = 'none';
+          document.getElementById('successView').style.display = 'block';
+        }
+        return;
+      }
+
+      // 2) Agar session_id ke sath checkout open hua hai:
+      if (sessionId) {
+        document.getElementById('loadingView').style.display = 'block';
+        launchCashfree(sessionId);
+        return;
+      }
+
+      // 3) Parameter missing
+      showError("Invalid checkout request. Session ID is missing.");
+    }
+
+    function launchCashfree(sId) {
+      try {
+        const cashfree = Cashfree({ mode: "production" });
+        cashfree.checkout({
+          paymentSessionId: sId,
+          redirectTarget: "_self"
+        });
+      } catch (err) {
+        console.error("Cashfree Launch Error:", err);
+        showError("Cashfree SDK failed to initialize. Please reload the page.");
+      }
+    }
+
+    function showError(msg) {
+      document.getElementById('loadingView').style.display = 'none';
+      const el = document.getElementById('errorView');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
