@@ -140,7 +140,7 @@
 <body>
 
   <div class="checkout-card">
-    <div class="brand-logo">⚡ Parchi Entry</div>
+    <div class="brand-logo" id="brandLogo">⚡ Parchi Entry</div>
     
     <!-- Loading Screen -->
     <div id="loadingView">
@@ -153,7 +153,7 @@
     <div id="successView" class="success-box">
       <div class="success-icon">🎉</div>
       <div class="success-title">Payment Successful!</div>
-      <div class="success-sub">
+      <div class="success-sub" id="successSub">
         Aapka recharge safal ho gaya hai aur credits account mein jud gaye hain.<br><br>
         <strong>Ab ye tab band karke Extension me wapas jaaiye!</strong>
       </div>
@@ -163,36 +163,78 @@
     <div id="errorView" class="error-msg"></div>
 
     <div class="security-badge">
-      🔒 256-Bit SSL Secured & RBI Authorized Cashfree Checkout
+      🔒 256-Bit SSL Secured & RBI Authorized Cashfree / PayU Checkout
     </div>
   </div>
 
   <script>
     const urlParams = new URLSearchParams(window.location.search);
+    const appName = (urlParams.get('app') || '').toLowerCase();
+    const isDataEntry = appName === 'de' || appName === 'dataentry';
     const sessionId = urlParams.get('session_id') || urlParams.get('payment_session_id');
     const orderId = urlParams.get('order_id');
     const status = urlParams.get('status');
+    const urlCredits = urlParams.get('credits');
+    const urlBalance = urlParams.get('balance');
+    const urlTxnId = urlParams.get('txnid') || orderId || '';
+    const urlReason = urlParams.get('reason');
 
-    // Supabase Callback URL
-    const CALLBACK_URL = "https://fjgmwcbfolxmpsfnhkgs.supabase.co/functions/v1/ncd-payu-callback";
+    if (isDataEntry) {
+      document.title = 'DATA ENTRY — Secure Checkout';
+      const logoEl = document.getElementById('brandLogo');
+      if (logoEl) logoEl.textContent = '⚡ DATA ENTRY';
+    }
+
+    // Supabase Callback URL (per-app)
+    const CALLBACK_URL = isDataEntry
+      ? "https://pgxrlvalrgstmxyeeqso.supabase.co/functions/v1/de-pay-callback"
+      : "https://fjgmwcbfolxmpsfnhkgs.supabase.co/functions/v1/ncd-payu-callback";
+
+    function showSuccess(addedCredits, newBalance, txn) {
+      document.getElementById('loadingView').style.display = 'none';
+      const subEl = document.getElementById('successSub');
+      if (subEl && isDataEntry) {
+        const crLine = addedCredits ? `<b>+${Number(addedCredits).toLocaleString('en-IN')} Credits</b> account me jud gaye hain.` : 'Credits aapke account me jud gaye hain.';
+        const balLine = newBalance ? `<br>Naya Balance: <b>${Number(newBalance).toLocaleString('en-IN')} Credits</b>` : '';
+        const txnLine = txn ? `<br><span style="font-size:11px;color:#64748b;">Txn: ${txn}</span>` : '';
+        subEl.innerHTML = `${crLine}${balLine}${txnLine}<br><br><strong>Ab ye tab band karke DATA ENTRY Extension me wapas jaaiye!</strong>`;
+      }
+      document.getElementById('successView').style.display = 'block';
+    }
 
     async function init() {
-      // 1) Agar payment karke wapas redirect huye hain:
-      if (orderId && status === 'done') {
+      // 0) Direct result redirect (PayU surl / furl)
+      if (isDataEntry && status === 'success' && !sessionId && !orderId) {
+        showSuccess(urlCredits, urlBalance, urlTxnId);
+        return;
+      }
+      if (isDataEntry && status === 'failed' && !sessionId && !orderId) {
+        showError((urlReason || 'Payment failed.') + (urlTxnId ? ` (Txn: ${urlTxnId})` : ''));
+        return;
+      }
+
+      // 1) Cashfree return redirect (?order_id=...)
+      if (orderId && (isDataEntry || status === 'done')) {
         document.getElementById('loadingView').style.display = 'block';
         try {
           const res = await fetch(`${CALLBACK_URL}?order_id=${encodeURIComponent(orderId)}`);
           const data = await res.json().catch(() => ({}));
-          document.getElementById('loadingView').style.display = 'none';
-          document.getElementById('successView').style.display = 'block';
+          if (!isDataEntry || (data && data.ok && data.status === 'PAID')) {
+            showSuccess(data && data.added, data && data.credits, orderId);
+          } else {
+            showError(`Payment abhi complete nahi hua (Status: ${(data && data.status) || 'PENDING'}). Agar paisa kat gaya ho to kuch seconds baad Extension me Refresh Status dabayein. (Order: ${orderId})`);
+          }
         } catch (e) {
-          document.getElementById('loadingView').style.display = 'none';
-          document.getElementById('successView').style.display = 'block';
+          if (!isDataEntry) {
+            showSuccess();
+          } else {
+            showError(`Server se status check nahi ho paya — Extension me Refresh Status dabayein. (Order: ${orderId})`);
+          }
         }
         return;
       }
 
-      // 2) Agar session_id ke sath checkout open hua hai:
+      // 2) Cashfree checkout launch (?session_id=...)
       if (sessionId) {
         document.getElementById('loadingView').style.display = 'block';
         launchCashfree(sessionId);
