@@ -550,7 +550,7 @@
         document.getElementById('checkoutEmail').focus();
         return;
       }
-      const payUrl = 'pay.html?amount=' + encodeURIComponent(currentSelectedAmount) + '&email=' + encodeURIComponent(email);
+      const payUrl = 'pay.html?app=de&amount=' + encodeURIComponent(currentSelectedAmount) + '&email=' + encodeURIComponent(email);
       window.location.href = payUrl;
     }
 

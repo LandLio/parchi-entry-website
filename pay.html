@@ -145,8 +145,8 @@
     <!-- Loading Screen -->
     <div id="loadingView">
       <div class="spinner"></div>
-      <div style="font-size:15px;font-weight:700;margin-bottom:6px;">Opening Secure Cashfree Checkout...</div>
-      <div style="font-size:12px;color:var(--text-muted);">Please wait a moment...</div>
+      <div id="loadingTitle" style="font-size:15px;font-weight:700;margin-bottom:6px;">Opening Secure Checkout...</div>
+      <div id="loadingSub" style="font-size:12px;color:var(--text-muted);">Please wait a moment...</div>
     </div>
 
     <!-- Success Screen (Returned after payment) -->
@@ -170,7 +170,9 @@
   <script>
     const urlParams = new URLSearchParams(window.location.search);
     const appName = (urlParams.get('app') || '').toLowerCase();
-    const isDataEntry = appName === 'de' || appName === 'dataentry';
+    const webAmount = urlParams.get('amount') || '';
+    const webEmail = (urlParams.get('email') || '').trim();
+    const isDataEntry = appName === 'de' || appName === 'dataentry' || (!appName && !!webAmount && !!webEmail);
     const sessionId = urlParams.get('session_id') || urlParams.get('payment_session_id');
     const orderId = urlParams.get('order_id');
     const status = urlParams.get('status');
@@ -179,10 +181,17 @@
     const urlTxnId = urlParams.get('txnid') || orderId || '';
     const urlReason = urlParams.get('reason');
 
+    const DE_API_URL = "https://pgxrlvalrgstmxyeeqso.supabase.co/functions/v1/de-api";
+    const DE_ANON_KEY = "sb_publishable_yRBKTItw2T5dlxYVTgG98Q_fdwP8kck";
+    const ALLOWED_PAYU_ACTIONS = new Set([
+      "https://secure.payu.in/_payment",
+      "https://test.payu.in/_payment"
+    ]);
+
     if (isDataEntry) {
-      document.title = 'DATA ENTRY — Secure Checkout';
+      document.title = 'Parchi Entry — Secure Checkout';
       const logoEl = document.getElementById('brandLogo');
-      if (logoEl) logoEl.textContent = '⚡ DATA ENTRY';
+      if (logoEl) logoEl.textContent = appName === 'de' ? '⚡ DATA ENTRY' : '⚡ Parchi Entry';
     }
 
     // Supabase Callback URL (per-app)
@@ -190,16 +199,89 @@
       ? "https://pgxrlvalrgstmxyeeqso.supabase.co/functions/v1/de-pay-callback"
       : "https://fjgmwcbfolxmpsfnhkgs.supabase.co/functions/v1/ncd-payu-callback";
 
+    function escHtml(v) {
+      return String(v == null ? '' : v)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function showSuccess(addedCredits, newBalance, txn) {
       document.getElementById('loadingView').style.display = 'none';
       const subEl = document.getElementById('successSub');
       if (subEl && isDataEntry) {
-        const crLine = addedCredits ? `<b>+${Number(addedCredits).toLocaleString('en-IN')} Credits</b> account me jud gaye hain.` : 'Credits aapke account me jud gaye hain.';
-        const balLine = newBalance ? `<br>Naya Balance: <b>${Number(newBalance).toLocaleString('en-IN')} Credits</b>` : '';
-        const txnLine = txn ? `<br><span style="font-size:11px;color:#64748b;">Txn: ${txn}</span>` : '';
+        const crLine = addedCredits ? `<b>+${escHtml(Number(addedCredits).toLocaleString('en-IN'))} Credits</b> account me jud gaye hain.` : 'Credits aapke account me jud gaye hain.';
+        const balLine = newBalance ? `<br>Naya Balance: <b>${escHtml(Number(newBalance).toLocaleString('en-IN'))} Credits</b>` : '';
+        const txnLine = txn ? `<br><span style="font-size:11px;color:#64748b;">Txn: ${escHtml(txn)}</span>` : '';
         subEl.innerHTML = `${crLine}${balLine}${txnLine}<br><br><strong>Ab ye tab band karke DATA ENTRY Extension me wapas jaaiye!</strong>`;
       }
       document.getElementById('successView').style.display = 'block';
+    }
+
+    function submitPayUForm(actionUrl, fields) {
+      if (!ALLOWED_PAYU_ACTIONS.has(String(actionUrl || ''))) {
+        showError("Blocked unsafe payment gateway URL.");
+        return;
+      }
+      const titleEl = document.getElementById('loadingTitle');
+      if (titleEl) titleEl.textContent = "Redirecting to PayU Secure Checkout...";
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.action = actionUrl;
+      for (const [k, v] of Object.entries(fields || {})) {
+        const inp = document.createElement('input');
+        inp.type = 'hidden';
+        inp.name = k;
+        inp.value = String(v);
+        form.appendChild(inp);
+      }
+      document.body.appendChild(form);
+      form.submit();
+    }
+
+    async function startWebsiteCheckout(amount, email) {
+      document.getElementById('loadingView').style.display = 'block';
+      const titleEl = document.getElementById('loadingTitle');
+      if (titleEl) titleEl.textContent = "Creating Secure Checkout Session...";
+      try {
+        const res = await fetch(DE_API_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': DE_ANON_KEY,
+            'Authorization': 'Bearer ' + DE_ANON_KEY
+          },
+          body: JSON.stringify({
+            action: 'web_buy',
+            email: email,
+            plan_price: amount
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data || !data.ok) {
+          showError((data && (data.detail || data.message || data.error)) || "Unable to create checkout session. Please try again.");
+          return;
+        }
+        if (data.gateway === 'cashfree' || data.payment_session_id) {
+          if (data.payment_session_id) {
+            launchCashfree(data.payment_session_id);
+          } else if (data.checkout_url) {
+            window.location.href = data.checkout_url;
+          } else {
+            showError("Payment session missing from gateway response.");
+          }
+          return;
+        }
+        if (data.action_url && data.fields) {
+          submitPayUForm(data.action_url, data.fields);
+          return;
+        }
+        showError("Unsupported payment gateway response.");
+      } catch (err) {
+        showError("Network error connecting to payment server. Please retry.");
+      }
     }
 
     async function init() {
@@ -237,11 +319,19 @@
       // 2) Cashfree checkout launch (?session_id=...)
       if (sessionId) {
         document.getElementById('loadingView').style.display = 'block';
+        const titleEl = document.getElementById('loadingTitle');
+        if (titleEl) titleEl.textContent = "Opening Secure Cashfree Checkout...";
         launchCashfree(sessionId);
         return;
       }
 
-      // 3) Parameter missing
+      // 3) Public website Buy Now flow (?amount=399&email=...)
+      if (webAmount && webEmail) {
+        await startWebsiteCheckout(webAmount, webEmail);
+        return;
+      }
+
+      // 4) Parameter missing
       showError("Invalid checkout request. Session ID is missing.");
     }
 
